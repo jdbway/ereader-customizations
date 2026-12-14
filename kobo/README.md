@@ -75,6 +75,25 @@ see below.
   details (same `settings.reader.lua` / `crossbill_sync` mechanism on
   every device).
 
+## Troubleshooting notes
+
+- **SSH**: LAN dropbear first (`ssh -p 2222 root@192.168.5.93`).
+  Tailscale SSH is the fallback when LAN is flaky/unreachable: `up.args`
+  includes `--ssh`, so whenever Tailscale is up it serves Tailscale SSH
+  for `root@kobo-sabrina`. Jon starts Tailscale **manually** from
+  KOReader (Tools → Network extras → Start Tailscale) — a manual toggle
+  by design (battery), apart from the once-per-boot boot script, so it
+  may simply be off.
+- **"Unresponsiveness outside KOReader" = Nickel.** If a symptom is
+  present only in Nickel (not KOReader), treat it as a Nickel/stock-OS +
+  radio issue, not a KOReader plugin issue.
+- **Look at the sleep screen.** A historical symptom was an `eth0`
+  error shown on the sleep screen — ask Jon to report what the screen
+  shows before probing.
+- **Dual WiFi drivers.** A suspected cause of the WiFi conflict is two
+  WiFi drivers loading (kernel module set). Check `lsmod`/`dmesg` for
+  duplicate driver families before assuming a config issue.
+
 Planning notes still open:
 
 - Leaning toward Kobo over buying more Kindles for the nephew e-reader fleet:
